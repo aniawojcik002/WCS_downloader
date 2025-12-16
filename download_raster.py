@@ -6,12 +6,14 @@ import csv
 import time
 import logging
 
+logs_dir = Path(__file__).parent.parent / 'outputs' / 'logs' 
+logs_dir.mkdir(exist_ok=True)
+
 logging.basicConfig(
-    filename=Path(__file__).parent.parent / 'outputs' / 'logs'/ 'download_raster.log', 
+    filename=logs_dir / 'download_raster.log', 
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
-
 
 data_dir = Path(__file__).parent.parent / 'data'
 data_dir.mkdir(exist_ok=True)
